@@ -1554,44 +1554,139 @@ kelas AboutAppScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+             Baris(
+  children: [
+    Kontainer(
+      lebar: 48,
+      tinggi: 48,
+      dekorasi: BoxDecoration(
+        warna: const Color(0xFF1C1C1E),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.white24),
+      ),
+      child: const Icon(
+        CupertinoIcons.sparkles,
+        warna: Warna.putih,
+        ukuran: 22,
+      ),
+    ),
+    const SizedBox(width: 14),
+    Diperluas(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Teks(
+            'DIBUAT OLEH; DRIK',
+            gaya: LumoraFonts.heading(ukuran: 13, spasi: 1),
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            '@panggil.drikz.aja',
+            style: TextStyle(
+              Ukuran font: 11,
+              warna: Warna(0xFF8E8E93),
+            ),
+          ),
+        ],
+      ),
+    ),
+  ],
+),
+const SizedBox(height: 20),
+          LiquidGlassContainer(
+            borderRadius: 28,
+            padding: const EdgeInsets.all(22),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
                 Baris(
-                  children: [
-                    Kontainer(
-                      lebar: 48,
-                      tinggi: 48,
-                      dekorasi: BoxDecoration(
-                        warna: const Color(0xFF1C1C1E),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: Colors.white24),
-                      ),
-                      child: const Icon(
-                        CupertinoIcons.sparkles,
-                        warna: Warna.putih,
-                        ukuran: 22,
-                      ),
-                    ),
-                    const SizeBox(width: 14),
-                    Diperluas(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Teks(
-                            'DIBUAT OLEH; DRIK',
-                            gaya: LumoraFonts.heading(ukuran: 13, spasi: 1),
-                          ),
-                          const SizeBox(height: 4),
-                          const Text(
-                            '@panggil.drikz.aja',
-                            style: TextStyle(
-                              Ukuran font: 11
-                              warna: Warna(0xFF8E8E93),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+  children: [
+    Kontainer(
+      lebar: 48,
+      tinggi: 48,
+      dekorasi: BoxDecoration(
+        warna: const Color(0xFF1C1C1E),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.white24),
+      ),
+      child: const Icon(
+        CupertinoIcons.sparkles,
+        warna: Warna.putih,
+        ukuran: 22,
+      ),
+    ),
+    const SizedBox(width: 14),
+    Diperluas(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Teks(
+            'DIBUAT OLEH; DRIK',
+            gaya: LumoraFonts.heading(ukuran: 13, spasi: 1),
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            '@panggil.drikz.aja',
+            style: TextStyle(
+              Ukuran font: 11,
+              warna: Warna(0xFF8E8E93),
+            ),
+          ),
+        ],
+      ),
+    ),
+  ],
+),
+```[cite: 2]
+
+**Yang DIPASANG** (ditempel di bekas bagian yang dihapus tadi, tepat sebelum `const SizedBox(height: 18),`)[cite: 2]:
+```dart
+Row(
+  children: [
+    ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        width: 48,
+        height: 48,
+        decoration: BoxDecoration(
+          color: const Color(0xFF1C1C1E),
+          border: Border.all(color: Colors.white24),
+        ),
+        child: Image.asset(
+          'assets/tiktok_avatar.png',
+          width: 48,
+          height: 48,
+          fit: BoxFit.cover,
+          errorBuilder: (_, __, ___) => const Icon(
+            CupertinoIcons.sparkles,
+            color: Colors.white,
+            size: 22,
+          ),
+        ),
+      ),
+    ),
+    const SizedBox(width: 14),
+    Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'DIBUAT OLEH; DRIK',
+            style: LumoraText.heading(size: 13, spacing: 1),
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            '@panggil.drikz.aja',
+            style: TextStyle(
+              fontSize: 11,
+              color: Color(0xFF8E8E93),
+            ),
+          ),
+        ],
+      ),
+    ),
+  ],
+ ),  
                 const SizeBox(height: 18),
                 ElevatedButton.icon(
                   onPressed: () => _openTikTok(konteks),
