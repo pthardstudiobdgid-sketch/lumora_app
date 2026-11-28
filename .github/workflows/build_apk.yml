@@ -1,51 +1,58 @@
-name : Build LUMORA APK
+
+name: Build LUMORA APK
 
 on:
   push:
-    branches: [ main, utama ]
+    branches: [main, utama]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: '17'
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: 'stable'
+          channel: stable
+          cache: true
 
-      - name: Generate Android Project
-        run: flutter create . --platforms=android --project-name LUMORA_APK
-
-      - name: Configure Android Build
+      - name: Check Flutter Project
         run: |
-          if [ -f android/app/build.gradle.kts ]; then
-            sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/g' android/app/build.gradle.kts
-            sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 35/g' android/app/build.gradle.kts
-            sed -i 's/defaultConfig {/defaultConfig {\n multiDexEnabled = true/' android/app/build.gradle.kts
-          elif [ -f android/app/build.gradle ]; then
-            sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 23/g' android/app/build.gradle
-            sed -i 's/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 35/g' android/app/build.gradle
-            sed -i 's/defaultConfig {/defaultConfig {\n multiDexEnabled true/' android/app/build.gradle
+          test -f pubspec.yaml
+          test -f lib/main.dart
+
+      - name: Generate Android Platform
+        run: |
+          if [ ! -d android ]; then
+            flutter create . \
+              --platforms=android \
+              --project-name lumora_app
           fi
 
       - name: Install Dependencies
         run: flutter pub get
 
-      - name: Build LUMORA APK Release 
+      - name: Build LUMORA Release
         run: flutter build apk --release
 
-      - name: Upload LUMORA APK
-
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: LUMORA-Release-APK
-          path: build/app/outputs/flutter-apk/app-release.apk.lumora
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 7
+          
