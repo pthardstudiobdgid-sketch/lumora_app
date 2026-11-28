@@ -9,17 +9,28 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.8
-  provider: ^6.1.2
-  shared_preferences: ^2.3.2
-  image_picker: ^1.1.2
-  video_player: ^2.9.2
-  flutter_svg: ^2.0.10+1
-  url_launcher: ^6.3.3
+  cupertino_icons: any
+  provider: any
+  shared_preferences: any
+  image_picker: any
+  video_player: any
+  flutter_svg: any
+  url_launcher: any
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_launcher_icons: ^0.14.2
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/app_icon.png
+    - assets/tiktok_avatar.png
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/app_icon.png"
+  adaptive_icon_background: "#000000"
+  adaptive_icon_foreground: "assets/app_icon.png"
