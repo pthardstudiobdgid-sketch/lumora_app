@@ -1,3 +1,4 @@
+
 name: Build LUMORA APK
 
 on:
@@ -10,6 +11,7 @@ permissions:
 
 jobs:
   build:
+    name: Build LUMORA Release
     runs-on: ubuntu-latest
 
     steps:
@@ -28,24 +30,31 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Check Flutter Project
+      - name: Check Project
         run: |
-          test -f pubspec.yaml
-          test -f lib/main.dart
+          test -f pubspec.yaml || exit 1
+          test -f lib/main.dart || exit 1
+          echo "LUMORA project detected!"
 
       - name: Generate Android Platform
         run: |
-          if [ ! -d android ]; then
-            flutter create . \
-              --platforms=android \
-              --project-name lumora_app
+          flutter create . \
+            --platforms=android \
+            --project-name lumora_app
+
+      - name: Configure Android SDK
+        run: |
+          if [ -f android/app/build.gradle.kts ]; then
+            sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/g' android/app/build.gradle.kts
+          elif [ -f android/app/build.gradle ]; then
+            sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 23/g' android/app/build.gradle
           fi
 
       - name: Install Dependencies
         run: flutter pub get
 
-      - name: Build LUMORA Release
-        run: flutter build apk --release
+      - name: Build Release APK
+        run: flutter build apk --release --verbose
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
@@ -54,3 +63,4 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 7
+          
