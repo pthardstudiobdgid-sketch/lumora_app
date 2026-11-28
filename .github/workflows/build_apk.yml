@@ -1,4 +1,4 @@
-name : Build Lumora Apk
+name : Build LUMORA APK
 
 on:
   push:
@@ -23,7 +23,7 @@ jobs:
           channel: 'stable'
 
       - name: Generate Android Project
-        run: flutter create . --platforms=android --project-name lumora_app
+        run: flutter create . --platforms=android --project-name LUMORA_APK
 
       - name: Configure Android Build
         run: |
@@ -40,10 +40,11 @@ jobs:
       - name: Install Dependencies
         run: flutter pub get
 
-      - name: Build APK Release
+      - name: Build LUMORA APK Release 
         run: flutter build apk --release
 
-      - name: Upload APK
+      - name: Upload LUMORA APK
+
         uses: actions/upload-artifact@v4
         with:
           name: LUMORA-Release-APK
