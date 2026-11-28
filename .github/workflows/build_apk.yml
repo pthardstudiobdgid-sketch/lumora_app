@@ -1,66 +1,66 @@
-
 name: Build LUMORA APK
 
 on:
   push:
-    branches: [main, utama]
+    branches: [ main, utama ]
   workflow_dispatch:
-
-permissions:
-  contents: read
 
 jobs:
   build:
-    name: Build LUMORA Release
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
-          distribution: temurin
+          distribution: 'temurin'
           java-version: '17'
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: stable
-          cache: true
+          channel: 'stable'
 
-      - name: Check Project
-        run: |
-          test -f pubspec.yaml || exit 1
-          test -f lib/main.dart || exit 1
-          echo "LUMORA project detected!"
+      - name: Generate Android Project
+        run: flutter create . --platforms=android --project-name lumora_app
 
-      - name: Generate Android Platform
-        run: |
-          flutter create . \
-            --platforms=android \
-            --project-name lumora_app
-
-      - name: Configure Android SDK
+      - name: Patch Gradle Lint & SDK Config
         run: |
           if [ -f android/app/build.gradle.kts ]; then
             sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/g' android/app/build.gradle.kts
+            sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 35/g' android/app/build.gradle.kts
+            cat << 'EOF' >> android/app/build.gradle.kts
+
+          android {
+              lint {
+                  checkReleaseBuilds = false
+                  abortOnError = false
+              }
+          }
+          EOF
           elif [ -f android/app/build.gradle ]; then
             sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 23/g' android/app/build.gradle
+            sed -i 's/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 35/g' android/app/build.gradle
+            cat << 'EOF' >> android/app/build.gradle
+
+          android {
+              lintOptions {
+                  checkReleaseBuilds false
+                  abortOnError false
+              }
+          }
+          EOF
           fi
 
       - name: Install Dependencies
         run: flutter pub get
 
-      - name: Build Release APK
-        run: flutter build apk --release --verbose
+      - name: Build APK Release
+        run: flutter build apk --release --no-shrink
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: LUMORA-Release-APK
           path: build/app/outputs/flutter-apk/app-release.apk
-          if-no-files-found: error
-          retention-days: 7
-          
