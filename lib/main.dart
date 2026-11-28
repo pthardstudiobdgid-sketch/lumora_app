@@ -1671,23 +1671,23 @@ Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'DIBUAT OLEH; DRIK',
-            style: LumoraText.heading(size: 13, spacing: 1),
-          ),
-          const SizedBox(height: 4),
-          const Text(
-            '@panggil.drikz.aja',
-            style: TextStyle(
-              fontSize: 11,
-              color: Color(0xFF8E8E93),
-            ),
-          ),
-        ],
-      ),
-    ),
-  ],
- ),  
-                const SizeBox(height: 18),
+               'DIBUAT OLEH; DRIK',
+                          style: LumoraText.heading(size: 13, spacing: 1),
+                              ),
+                              const SizedBox(height: 4),
+                            const Text(
+                          '@panggil.drikz.aja',
+                          style: TextStyle(
+                        fontSize: 11,
+                      color: Color(0xFF8E8E93),
+                      ),
+                     ),
+                    ],
+                   ),
+                  ),
+                 ],
+                ),  
+              const SizeBox(height: 18),
                 ElevatedButton.icon(
                   onPressed: () => _openTikTok(konteks),
                   ikon: const TikTokSvgIcon(ukuran: 20, warna: Colors.black),
