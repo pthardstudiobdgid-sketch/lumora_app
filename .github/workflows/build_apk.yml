@@ -25,18 +25,28 @@ jobs:
       - name: Generate Android Project
         run: flutter create . --platforms=android --project-name lumora_app
 
-      - name: Update SDK Versions
+      - name: Update SDK Versions to 36
         run: |
           if [ -f android/app/build.gradle.kts ]; then
             sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/g' android/app/build.gradle.kts
-            sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 35/g' android/app/build.gradle.kts
+            sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 36/g' android/app/build.gradle.kts
+            sed -i 's/compileSdk = [0-9]\+/compileSdk = 36/g' android/app/build.gradle.kts
           elif [ -f android/app/build.gradle ]; then
             sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 23/g' android/app/build.gradle
-            sed -i 's/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 35/g' android/app/build.gradle
+            sed -i 's/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 36/g' android/app/build.gradle
+            sed -i 's/compileSdkVersion [0-9]\+/compileSdkVersion 36/g' android/app/build.gradle
           fi
 
       - name: Install Dependencies
         run: flutter pub get
+
+      - name: Generate App Icons
+        run: |
+          if [ -f assets/app_icon.png ]; then
+            dart run flutter_launcher_icons
+          else
+            echo "Lewati flutter_launcher_icons: assets/app_icon.png belum ditemukan"
+          fi
 
       - name: Build APK Release
         run: flutter build apk --release
